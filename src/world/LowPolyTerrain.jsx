@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
 import { SCENE_CONFIG } from '../core/config/gameConfig.js'
+import { getTerrainVertexHeight } from './terrainHeight.js'
 
 function createTerrainGeometry() {
   const { width, depth, widthSegments, depthSegments, colors: colorStrings } =
@@ -23,16 +24,7 @@ function createTerrainGeometry() {
   for (let vertex = 0; vertex < positions.count; vertex += 1) {
     const x = positions.getX(vertex)
     const y = positions.getY(vertex)
-    const distanceFromCenter = Math.min(
-      1,
-      Math.sqrt(x * x + y * y) / 13,
-    )
-    const edgeFade = 1 - distanceFromCenter * 0.22
-    const height =
-      (Math.sin(x * 0.72) + Math.cos(y * 0.58)) * 0.18 +
-      Math.sin((x + y) * 0.34) * 0.12
-
-    positions.setZ(vertex, height * edgeFade)
+    positions.setZ(vertex, getTerrainVertexHeight(x, y))
   }
 
   for (let index = 0; index < positions.count; index += 3) {

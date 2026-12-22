@@ -39,4 +39,17 @@ export const SCENE_CONFIG = {
       far: 40,
     },
   },
+  hero: {
+    initialPosition: [0, 0, 2],
+    initialRotation: 0,
+    speed: 3.5,
+    rotationSpeed: 12,
+    maxDelta: 0.05,
+    boundsMargin: 0.8,
+    alignmentSpeed: 10,
+    footSupportPoints: [
+      { x: -0.23, z: 0.08 },
+      { x: 0.23, z: 0.08 },
+    ],
+  },
 }

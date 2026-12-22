@@ -1,9 +1,11 @@
 import { Canvas } from '@react-three/fiber'
 import { useEffect } from 'react'
 import { useThree } from '@react-three/fiber'
+import * as THREE from 'three'
 import { SCENE_CONFIG } from '../core/config/gameConfig.js'
 import LowPolyTerrain from '../world/LowPolyTerrain.jsx'
 import SceneLighting from './SceneLighting.jsx'
+import PlayerHero from '../entities/hero/PlayerHero.jsx'
 
 function CameraSetup() {
   const camera = useThree((state) => state.camera)
@@ -32,12 +34,16 @@ export default function GameScene() {
         near: 0.1,
         far: 100,
       }}
+      onCreated={({ gl }) => {
+        gl.shadowMap.type = THREE.PCFShadowMap
+      }}
     >
       <color attach="background" args={['#b9d7df']} />
       <CameraSetup />
       <fog attach="fog" args={['#b9d7df', 24, 44]} />
       <SceneLighting />
       <LowPolyTerrain />
+      <PlayerHero />
     </Canvas>
   )
 }
